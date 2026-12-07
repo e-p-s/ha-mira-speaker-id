@@ -1,0 +1,31 @@
+name: "Mira Speaker ID"
+description: "Wyoming STT-Proxy mit Stimmenerkennung (sherpa-onnx) fuer Mira. Steht vor der lokalen faster-whisper (core-whisper) und reicht das Transkript unveraendert durch."
+version: "0.11.0"
+slug: "speaker-id"
+image: "ghcr.io/miraassist/speaker-id"
+arch: ["amd64"]
+url: "https://github.com/miraassist/mira-app/tree/main/services/speaker-id"
+startup: "services"
+boot: "auto"
+stage: "experimental"
+map: ["data:rw"]
+ports:
+  "10310/tcp": 10310
+  "10311/tcp": 10311
+ports_description:
+  "10310/tcp": "Wyoming STT (HA Assist-Pipeline zeigt hierhin)"
+  "10311/tcp": "Web/Enroll + Mira-API (Token-geschuetzt)"
+environment:
+  SPEAKER_MODEL: "wespeaker_en_voxceleb_resnet34_LM.onnx"
+  SPEAKER_THRESHOLD: "0.7"
+  SPEAKER_UPSTREAM: "tcp://core-whisper:10300"
+options:
+  SPEAKER_UPSTREAM: "tcp://core-whisper:10300"
+  SPEAKER_MODEL: "wespeaker_en_voxceleb_resnet34_LM.onnx"
+  SPEAKER_THRESHOLD: 0.7
+  SPEAKER_TOKEN: ""
+schema:
+  SPEAKER_UPSTREAM: "str"
+  SPEAKER_MODEL: "str"
+  SPEAKER_THRESHOLD: "float"
+  SPEAKER_TOKEN: "password"
